@@ -29,17 +29,17 @@ const V1_COLOR = "#DC2626";
 const V2_COLOR = "#059669";
 
 const formatCompact = (n: number) =>
-  new Intl.NumberFormat("en-US", {
+  new Intl.NumberFormat("en-GB", {
     style: "currency",
-    currency: "USD",
+    currency: "GBP",
     notation: "compact",
     maximumFractionDigits: 1,
   }).format(n);
 
 const formatFull = (n: number) =>
-  new Intl.NumberFormat("en-US", {
+  new Intl.NumberFormat("en-GB", {
     style: "currency",
-    currency: "USD",
+    currency: "GBP",
     maximumFractionDigits: 0,
   }).format(n);
 
@@ -65,7 +65,7 @@ function buildRows(v1: SimulationSummary | null, v2: SimulationSummary | null): 
   }
 
   rows.push({
-    name: "Combined Attack",
+    name: "Combined Stress",
     v1: v1?.combinedPayout ?? null,
     v2: v2?.combinedPayout ?? null,
   });

@@ -59,8 +59,11 @@ export default function AgentTraceFeed({ steps, isLoading }: AgentTraceFeedProps
         )}
 
         {steps.map((step, i) => (
-          <div key={`${step.timestamp}-${i}`} className="flex items-start gap-2">
-            <span className="shrink-0 text-zinc-600">{step.timestamp}</span>
+          <div
+            key={`${step.timestamp}-${i}`}
+            className="flex items-start gap-2 transition-all duration-500 ease-out starting:translate-y-1 starting:opacity-0"
+          >
+            <span className="shrink-0 tabular-nums text-zinc-600">{step.timestamp}</span>
             <span
               className={`shrink-0 rounded px-1.5 py-px text-[10px] font-semibold ring-1 ring-inset ${AGENT_STYLES[step.agent]}`}
             >
