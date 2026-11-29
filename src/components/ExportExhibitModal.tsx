@@ -66,7 +66,10 @@ function buildMarkdown(
     "",
   );
   for (const c of clauses) {
-    lines.push(`### Section ${c.id} — ${c.title}`, "", c.v2FullText, "");
+    lines.push(`### Section ${c.id} — ${c.title}`, "");
+    if (c.v2RemovedText) lines.push(`Removed: ~~${c.v2RemovedText}~~`, "");
+    if (c.v2AddedText) lines.push(`Added: **${c.v2AddedText}**`, "");
+    lines.push(`> ${c.v2FullText}`, "");
   }
   return lines.join("\n");
 }
